@@ -590,5 +590,31 @@ reducedMotion.addEventListener('change', () => {
 if (reducedMotion.matches) render(23);
 else animationFrame = requestAnimationFrame(frame);
   </script>
+  
+<audio id="backgroundMusic" autoplay loop preload="auto">
+  <source
+    src="https://github.com/shivarchit/art/raw/refs/heads/master/The%20Smiths%20-%20Please,%20Please,%20Please%20Let%20Me%20Get%20What%20I%20Want%20(Official%20Lyric%20Video)%20-%20The%20Smiths.mp3"
+    type="audio/mpeg"
+  />
+</audio>
+
+<script>
+  const music = document.getElementById("backgroundMusic");
+  music.volume = 0.45;
+
+  // Attempt automatic playback
+  music.play().catch(() => {
+    // Browsers may block autoplay.
+    // Start music on the visitor's first interaction.
+    const startMusic = () => {
+      music.play().catch(console.error);
+    };
+
+    document.addEventListener("click", startMusic, { once: true });
+    document.addEventListener("touchstart", startMusic, { once: true });
+    document.addEventListener("keydown", startMusic, { once: true });
+  });
+</script>
+
 </body>
 </html>
