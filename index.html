@@ -640,7 +640,8 @@ else animationFrame = requestAnimationFrame(frame);
     id="backgroundMusic"
     loop
     preload="metadata"
-    src="https://raw.githubusercontent.com/shivarchit/art/refs/heads/master/The%20Smiths%20-%20Please%2C%20Please%2C%20Please%20Let%20Me%20Get%20What%20I%20Want%20(Official%20Lyric%20Video)%20-%20The%20Smiths.mp3"  ></audio>
+    src="https://github.com/shivarchit/art/raw/refs/heads/hmaster/The%20Smiths%20-%20Please,%20Please,%20Please%20Let%20Me%20Get%20What%20I%20Want%20(Official%20Lyric%20Video)%20-%20The%20Smiths.mp3"
+  ></audio>
   <script>
     const music = document.getElementById('backgroundMusic');
     const musicControl = document.getElementById('musicControl');
@@ -678,12 +679,14 @@ else animationFrame = requestAnimationFrame(frame);
 
     function stopGestureFallback() {
       document.removeEventListener('pointerdown', startFromGesture, true);
+      document.removeEventListener('click', startFromGesture, true);
       document.removeEventListener('keydown', startFromGesture, true);
     }
 
     function startPlayback(fromGesture = false) {
       if (userPausedMusic || !music.paused || (playbackPending && !fromGesture)) return;
 
+      if (music.error) music.load();
       playbackPending = true;
       const attempt = ++playbackAttempt;
       try {
@@ -707,6 +710,7 @@ else animationFrame = requestAnimationFrame(frame);
     }
 
     document.addEventListener('pointerdown', startFromGesture, true);
+    document.addEventListener('click', startFromGesture, true);
     document.addEventListener('keydown', startFromGesture, true);
     music.addEventListener('playing', () => {
       playbackPending = false;
